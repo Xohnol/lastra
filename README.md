@@ -73,8 +73,9 @@ npm run build    # writes dist/lastra.html
 ```
 
 - `src/core` is the engine, shared by the page and the command line. `catalog.js` holds suppliers, ports and words: adding one is a one-line change.
-- `src/text` holds the words. A new language is one more file.
+- `src/text` holds the words. A new language is one more file, added to `index.js`.
 - `src/web` is the page. It builds the DOM from text only, because everything a scan returns was written by strangers.
+- Every pull request is tested by GitHub, which also builds the page: open `lastra.html` from the run to try the change without installing anything.
 - To release a version, create a release on GitHub with a new tag such as `v0.2.0`. GitHub runs the tests, builds the page and attaches `lastra.html`.
 
 ## Licence

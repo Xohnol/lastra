@@ -24,8 +24,8 @@ h1, h2, h3, h4, p, ul, dl, dd { margin: 0; padding: 0; }
 ul { list-style: none; }
 h1, h2, h3, h4 { font-family: var(--narrow); font-weight: 600; line-height: 1.12; text-wrap: balance; }
 a { color: inherit; text-underline-offset: 3px; }
-button, input { font: inherit; color: inherit; }
-button { cursor: pointer; }
+button, input, select { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--wax); outline-offset: 3px; border-radius: 3px; }
 .film :focus-visible { outline-color: var(--bone); }
 .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: max(16px, 3.5vw); }
@@ -37,7 +37,7 @@ button { cursor: pointer; }
 .logo svg { width: 24px; height: 28px; fill: var(--film); }
 .logo path { fill: none; stroke: var(--bone); stroke-width: 1.6; stroke-linecap: round; }
 #top-search { flex: 1; max-width: 520px; }
-#language { margin-left: auto; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+#language { margin-left: auto; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--soft); }
 .search { display: flex; gap: 8px; }
 .search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .search input { flex: 1; height: 48px; padding: 0 14px; border: 1.5px solid var(--soft); border-radius: 6px; background: var(--page); }

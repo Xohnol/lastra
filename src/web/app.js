@@ -15,6 +15,7 @@ import { demoFetch, DEMO_DOMAIN } from '../demo/index.js';
 const EXAMPLE = 'example';
 const main = document.getElementById('main');
 const panel = document.getElementById('details');
+const language = document.getElementById('language');
 const state = { t: textsFor(remembered() ?? navigator.language), scan: null, stop: null, error: null, allNetworks: false, asked: '' };
 let cage = null;
 
@@ -104,10 +105,8 @@ function render() {
   const { t, scan } = state;
   document.documentElement.lang = t.code;
   document.title = scan ? `${displayName(scan.domain)} · Lastra` : 'Lastra';
-  const other = Object.values(TEXTS).find((x) => x !== t);
-  const language = document.getElementById('language');
-  language.textContent = other.label;
-  language.lang = other.code;
+  language.value = t.code;
+  language.setAttribute('aria-label', t.language);
   document.getElementById('note').textContent = t.footer;
 
   const slot = document.getElementById('top-search');
@@ -296,8 +295,9 @@ function remembered(code) {
   }
 }
 
-document.getElementById('language').addEventListener('click', () => {
-  state.t = Object.values(TEXTS).find((x) => x !== state.t);
+language.append(...Object.values(TEXTS).map((t) => h('option', { value: t.code, lang: t.code }, t.label)));
+language.addEventListener('change', () => {
+  state.t = TEXTS[language.value];
   remembered(state.t.code);
   closeDetails();
   render();

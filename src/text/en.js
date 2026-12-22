@@ -3,6 +3,7 @@ const many = (n, one, other) => (n === 1 ? one : other.replace('{n}', n));
 export default {
   code: 'en',
   label: 'English',
+  language: 'Language',
 
   footer: 'Lastra is open source and has no server: the domain you type is sent only to the sources listed. It reads data that is already public. Active testing of a site needs the permission of whoever runs it.',
 

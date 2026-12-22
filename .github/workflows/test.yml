@@ -15,3 +15,11 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm ci
       - run: npm test
+      # The page can be opened from the run, so a change can be tried without installing anything.
+      - if: matrix.node == 24
+        run: npm run build
+      - if: matrix.node == 24
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/lastra.html
+          archive: false

@@ -4,14 +4,30 @@ import { readFile } from 'node:fs/promises';
 import { TEXTS, textsFor, formatDate } from '../src/text/index.js';
 import { SOURCES } from '../src/core/sources.js';
 
-/** Every key of a language file with the kind of value it holds, functions with how many arguments they take. */
-const shape = (value, path = '') => (value && typeof value === 'object'
-  ? Object.entries(value).flatMap(([key, child]) => shape(child, `${path}.${key}`))
-  : [`${path} ${typeof value === 'function' ? 'function' : typeof value}`]);
+/** Every text of a language file with its place: ['map.left', 'Chi lo fa funzionare']. */
+const flat = (value, place = '') => (value && typeof value === 'object'
+  ? Object.entries(value).flatMap(([key, child]) => flat(child, place ? `${place}.${key}` : key))
+  : [[place, value]]);
 
 test('every language says the same things', () => {
-  const [first, ...others] = Object.values(TEXTS).map((t) => shape(t).sort());
-  for (const other of others) assert.deepEqual(other, first);
+  const { it, ...others } = TEXTS;
+  // The values that a text puts in the sentence: a translation must not lose a number, a name or a date.
+  const values = ['#1', '#2', '#3', '#4'];
+  const shown = (text, place) => {
+    const calls = place.startsWith('findings.') ? [[{ n: '#1', days: '#2', domain: '#3' }]] : [values, values.slice(0, 3)];
+    return calls.map((given) => values.filter((x) => text(...given).includes(x)).join()).join(' ');
+  };
+  for (const [code, texts] of Object.entries(others)) {
+    const found = new Map(flat(texts));
+    const problems = [...found.keys()].filter((place) => !flat(it).some(([x]) => x === place)).map((place) => `${place} is not needed`);
+    for (const [place, text] of flat(it)) {
+      const other = found.get(place);
+      if (typeof other !== typeof text) problems.push(`${place} is missing`);
+      else if (typeof text === 'function' && shown(other, place) !== shown(text, place)) problems.push(`${place} has lost a value such as {n} or \${date}`);
+    }
+    assert.equal(problems.map((x) => `src/text/${code}.js: ${x}`).join('\n'), '');
+    assert.equal(texts.code, code);
+  }
 });
 
 test('every finding and every source has its words', async () => {
@@ -44,7 +60,7 @@ test('findings explain why they matter and what to do', () => {
 test('picks the language of the browser, English when it is missing', () => {
   assert.equal(textsFor('it-IT').code, 'it');
   assert.equal(textsFor('en-GB').code, 'en');
-  assert.equal(textsFor('ja').code, 'en');
+  assert.equal(textsFor('xx').code, 'en');
   assert.equal(textsFor().code, 'en');
 });
 
