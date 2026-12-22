@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
-import { scan, toMarkdown, textsFor, SOURCES, InputError } from '../src/core/index.js';
+import { scan, toMarkdown, TEXTS, textsFor, SOURCES, InputError } from '../src/core/index.js';
 
-const HELP = `lastra <domain> [--json] [--lang it|en]
+const HELP = `lastra <domain> [--json] [--lang ${Object.keys(TEXTS).join('|')}]
 
 Prints a report on a domain, read from public sources only.
 

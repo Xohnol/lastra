@@ -143,12 +143,14 @@ export default {
     prefix: 'Blocco di indirizzi',
     certificate: 'Certificato',
     seen: 'Visto in',
+    registrar: 'Registrar',
     holder: 'Intestatario',
+    nameServers: 'Name server',
     servers: 'Server',
     status: 'Stato',
     target: 'Punta a',
     lookUp: 'Cercalo a mano',
-    validity: (date, expired) => `${expired ? 'scaduto il' : 'valido fino al'} ${date}`,
+    validity: (date, expired) => (expired ? 'scaduto il' : 'valido fino al') + ` ${date}`,
   },
 
   nameStates: {
@@ -291,7 +293,7 @@ export default {
     },
     'no-dmarc': {
       title: () => 'Manca DMARC: è facile spedire email false a tuo nome',
-      why: ({ repeated }) => `${repeated ? 'Ci sono due record DMARC, e in questo caso chi riceve li ignora entrambi. ' : ''}DMARC dice a chi riceve la posta cosa fare con i messaggi che fingono di arrivare da te. Senza, una finta fattura con il tuo indirizzo ha molte più possibilità di arrivare.`,
+      why: ({ repeated }) => (repeated ? 'Ci sono due record DMARC, e in questo caso chi riceve li ignora entrambi. ' : '') + 'DMARC dice a chi riceve la posta cosa fare con i messaggi che fingono di arrivare da te. Senza, una finta fattura con il tuo indirizzo ha molte più possibilità di arrivare.',
       fix: ({ repeated }) => repeated ? 'Lascia un solo record DMARC.' : 'Aggiungi un record DMARC. Parti con p=none per osservare, poi passa a quarantine e infine a reject.',
     },
     'dmarc-watching': {

@@ -115,7 +115,7 @@ function cardView(id, context) {
       }
       const rdap = sourceTag({ source: 'rdap', url: registry.url }, scan);
       return [
-        fact('Registrar', registry.registrar, rdap),
+        fact(D.registrar, registry.registrar, rdap),
         fact(D.holder, registry.holder, rdap),
         fact(t.tables.from, formatDate(registry.created, t), rdap),
         fact(t.tables.to, formatDate(registry.expires, t), rdap),
@@ -123,7 +123,7 @@ function cardView(id, context) {
       ];
     },
     dns: () => [
-      fact('Name server', lines(dns.ns), fromDns('NS')),
+      fact(D.nameServers, lines(dns.ns), fromDns('NS')),
       dns.signed != null && fact('DNSSEC', dns.signed ? t.cards.dnssecOn : t.cards.dnssecOff, fromDns('DS')),
     ],
     mail: () => [

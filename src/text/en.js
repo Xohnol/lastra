@@ -142,12 +142,14 @@ export default {
     prefix: 'Address block',
     certificate: 'Certificate',
     seen: 'Seen in',
+    registrar: 'Registrar',
     holder: 'Holder',
+    nameServers: 'Name servers',
     servers: 'Servers',
     status: 'Status',
     lookUp: 'Look it up by hand',
     target: 'Points to',
-    validity: (date, expired) => `${expired ? 'expired on' : 'valid until'} ${date}`,
+    validity: (date, expired) => (expired ? 'expired on' : 'valid until') + ` ${date}`,
   },
 
   nameStates: {
@@ -290,7 +292,7 @@ export default {
     },
     'no-dmarc': {
       title: () => 'DMARC is missing: sending fake email in your name is easy',
-      why: ({ repeated }) => `${repeated ? 'There are two DMARC records, and receivers then ignore both. ' : ''}DMARC tells receivers what to do with messages that pretend to come from you. Without it, a fake invoice with your address is far more likely to arrive.`,
+      why: ({ repeated }) => (repeated ? 'There are two DMARC records, and receivers then ignore both. ' : '') + 'DMARC tells receivers what to do with messages that pretend to come from you. Without it, a fake invoice with your address is far more likely to arrive.',
       fix: ({ repeated }) => repeated ? 'Keep only one DMARC record.' : 'Add a DMARC record. Start with p=none to observe, then move to quarantine and finally to reject.',
     },
     'dmarc-watching': {
