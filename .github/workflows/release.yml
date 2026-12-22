@@ -1,11 +1,11 @@
 name: release
 on:
-  push:
-    tags: ['v*']
+  release:
+    types: [published]
 permissions:
   contents: write
 jobs:
-  release:
+  attach:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -15,8 +15,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: >
-          gh release create "$GITHUB_REF_NAME" dist/lastra.html --verify-tag --generate-notes
-          --title "Lastra ${GITHUB_REF_NAME#v}" --notes 'Download `lastra.html` and open it in your browser.'
+      - run: gh release upload "$GITHUB_REF_NAME" dist/lastra.html --clobber
         env:
           GH_TOKEN: ${{ github.token }}

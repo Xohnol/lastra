@@ -75,7 +75,7 @@ npm run build    # scrive dist/lastra.html
 - `src/core` è il motore, usato sia dalla pagina sia dal terminale. In `catalog.js` ci sono fornitori, porte e parole: aggiungerne uno è una riga.
 - `src/text` contiene i testi. Una nuova lingua è un file in più.
 - `src/web` è la pagina. Costruisce tutto da semplice testo, perché ciò che un'analisi trova è stato scritto da estranei.
-- Per pubblicare una versione: `npm version minor`, poi `git push --follow-tags`. GitHub esegue i test, costruisce la pagina e la allega alla versione.
+- Per pubblicare una versione, crea una release su GitHub con un tag nuovo, per esempio `v0.2.0`. GitHub esegue i test, costruisce la pagina e allega `lastra.html`.
 
 ## Licenza
 
